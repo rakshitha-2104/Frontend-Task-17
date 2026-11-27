@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="sunny">
+  <main class="dashboard">
+    <header class="header">
+      <h1>Weather Dashboard</h1>
+      <div class="search-bar">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city name (e.g., Bengaluru, London, Tokyo)..."
+          aria-label="City name"
+        />
+        <button id="search-btn" type="button">Search</button>
+        <button id="location-btn" type="button" title="Use Current Location">📍 My Location</button>
+      </div>
+      <p id="error-msg" class="error-msg hidden" role="alert"></p>
+    </header>
+
+    <section id="weather-content" class="weather-content">
+      <!-- Current Weather Card -->
+      <div class="current-card glass">
+        <div class="city-info">
+          <h2 id="city-name">Bengaluru, India</h2>
+          <p id="current-date">--</p>
+          <span id="weather-badge" class="badge">Sunny</span>
+        </div>
+
+        <div class="temp-display">
+          <div id="weather-icon" class="weather-icon" aria-hidden="true">☀️</div>
+          <div class="temp-value">
+            <span id="temperature">--</span><span class="unit">°C</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-box">
+            <span class="metric-label">💧 Humidity</span>
+            <span id="humidity" class="metric-value">--%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">💨 Wind Speed</span>
+            <span id="wind-speed" class="metric-value">-- km/h</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">🌡️ Condition</span>
+            <span id="condition-text" class="metric-value">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Day Forecast Section (Bonus) -->
+      <section class="forecast-section">
+        <h3>3-Day Forecast</h3>
+        <div id="forecast-grid" class="forecast-grid">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
